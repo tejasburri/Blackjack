@@ -12,7 +12,7 @@ def draw_card():
 
 def main():
     print("Welcome to Blackjack!")
-
+    play_round()
 
 if __name__ == "__main__":
     main()
@@ -34,5 +34,27 @@ def hand_value(hand):
         total -= 10#turn one ace from 11 into 1
         aces -= 1
     return total
+
+def format_card(card):
+    rank, suit = card
+    return f"{rank}{suit}"
+
+def format_hand(hand):
+    return " ".join(format_card(card) for card in hand)
+
+def show_table(player, dealer, hide_dealer=True):
+    #print both hands
+    #dealers second card stays hidden
+    print()
+    if hide_dealer:
+        print(f"Dealer: {format_card(dealer[0])} [??]")
+    else:
+        print(f"Dealer: {format_hand(dealer)}  (total: {hand_value(dealer)})")
+    print(f"You:    {format_hand(player)}  (total: {hand_value(player)})")
+
+def play_round():
+    player = [draw_card(), draw_card()]
+    dealer = [draw_card(), draw_card()]
+    show_table(player, dealer)
 
 
