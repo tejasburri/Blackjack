@@ -52,9 +52,22 @@ def show_table(player, dealer, hide_dealer=True):
         print(f"Dealer: {format_hand(dealer)}  (total: {hand_value(dealer)})")
     print(f"You:    {format_hand(player)}  (total: {hand_value(player)})")
 
+def player_turn(player, dealer):
+    #Let the player hit or stand.
+    while True:
+        choice = input("\n(H)it or (S)tand? ").strip().lower()
+        if choice in ("h", "hit"):
+            player.append(draw_card())
+            show_table(player, dealer)
+        elif choice in ("s", "stand"):
+            break
+        else:
+            print("Please enter H or S.")
+
 def play_round():
     player = [draw_card(), draw_card()]
     dealer = [draw_card(), draw_card()]
     show_table(player, dealer)
+    player_turn(player, dealer)
 
 
