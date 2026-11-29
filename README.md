@@ -5,7 +5,6 @@ Blackjack is a Python-based card game written in Bash. The player competes again
 This project is being developed to practice Python concepts such as variables, arrays, functions, loops, conditionals, and user input handling.
 
 # Features
-# Planned Features
 Random card generation
 Hand value calculation
 Player hit/stand decisions
@@ -14,6 +13,7 @@ Win/loss/tie detection
 Replay functionality
 # Technologies Used
 Bash
+Python
 GitHub
 # Milestones
 Set up repository and project files
@@ -29,4 +29,4 @@ Add replay support and polish
 Tejas
 
 # Status
-Set up project files, implemented random card generation, and created a way to calculate the hand value.
+Finished product and YouTube demo listed: https://youtu.be/XIuhjDl5UZk
