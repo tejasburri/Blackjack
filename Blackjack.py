@@ -85,16 +85,45 @@ def dealer_turn(player, dealer):
         return True
     return False
 
+def determine_winner(player, dealer):
+    #return 'player', 'dealer' or 'push'
+    p, d = hand_value(player), hand_value(dealer)
+    if p > 21:
+        return "dealer"
+    if d > 21:
+        return "player"
+    # A natural blackjack beats a regular 21
+    if is_blackjack(player) and not is_blackjack(dealer):
+        return "player"
+    if is_blackjack(dealer) and not is_blackjack(player):
+        return "dealer"
+    if p > d:
+        return "player"
+    if d > p:
+        return "dealer"
+    return "push"
+
+
+def announce_result(result):
+    messages = {
+        "player": "You win!",
+        "dealer": "Dealer wins.",
+        "push": "Push. It's a tie.",
+    }
+    print(f"\n>>> {messages[result]}")
+
 def play_round():
     player = [draw_card(), draw_card()]
     dealer = [draw_card(), draw_card()]
     show_table(player, dealer)
+
     if is_blackjack(player) or is_blackjack(dealer):
         print("\nBlackjack!")
         show_table(player, dealer, hide_dealer=False)
-        return
-    if player_turn(player, dealer):
-        print("Dealer wins this round.")
-        return
-    print(f"\nYou stand on {hand_value(player)}.")
-    dealer_turn(player, dealer)
+    elif not player_turn(player, dealer):     # dealer only plays if the player didn't bust
+        print(f"\nYou stand on {hand_value(player)}.")
+        dealer_turn(player, dealer)
+
+    result = determine_winner(player, dealer)
+    announce_result(result)
+    return result
