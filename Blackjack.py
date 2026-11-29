@@ -52,22 +52,37 @@ def show_table(player, dealer, hide_dealer=True):
         print(f"Dealer: {format_hand(dealer)}  (total: {hand_value(dealer)})")
     print(f"You:    {format_hand(player)}  (total: {hand_value(player)})")
 
+def is_blackjack(hand):
+    #natural blackjack is 21 with exactly two cards
+    return len(hand) == 2 and hand_value(hand) == 21
+
 def player_turn(player, dealer):
-    #Let the player hit or stand.
-    while True:
+    #player hits or stands. returns True if the player busts
+    while hand_value(player) < 21:#at 21 the player stands automatically
         choice = input("\n(H)it or (S)tand? ").strip().lower()
         if choice in ("h", "hit"):
             player.append(draw_card())
             show_table(player, dealer)
+            if hand_value(player) > 21:
+                print("\nYou busted!")
+                return True
         elif choice in ("s", "stand"):
             break
         else:
             print("Please enter H or S.")
+    return False
+
 
 def play_round():
     player = [draw_card(), draw_card()]
     dealer = [draw_card(), draw_card()]
     show_table(player, dealer)
-    player_turn(player, dealer)
-
-
+    #blackjack ends the round
+    if is_blackjack(player) or is_blackjack(dealer):
+        print("\nBlackjack!")
+        show_table(player, dealer, hide_dealer=False)
+        return
+    if player_turn(player, dealer):
+        print("Dealer wins this round.")
+        return
+    print(f"\nYou stand on {hand_value(player)}.")
