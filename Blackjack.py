@@ -37,9 +37,6 @@ def main():
         print()
     print("\nThanks for playing!")
 
-if __name__ == "__main__":
-    main()
-
 def card_value(rank):
     #value of a single card
     if rank == "A":
@@ -150,3 +147,6 @@ def play_round():
     result = determine_winner(player, dealer)
     announce_result(result)
     return result
+
+if __name__ == "__main__":
+    main()
