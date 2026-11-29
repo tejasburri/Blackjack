@@ -6,13 +6,36 @@ SUITS = ["♠", "♥", "♦", "♣"]
 
 
 def draw_card():
-    #Return a random (rank, suit) tuple.
+    #return a random tuple
     return random.choice(RANKS), random.choice(SUITS)
 
+def ask_yes_no(prompt):
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer in ("y", "yes"):
+            return True
+        if answer in ("n", "no"):
+            return False
+        print("Please enter Y or N.")
 
 def main():
-    print("Welcome to Blackjack!")
-    play_round()
+    print("=" * 30)
+    print("   Welcome to Blackjack!")
+    print("=" * 30)
+
+    score = {"player": 0, "dealer": 0, "push": 0}
+    try:
+        while True:
+            print("\n--- New round ---")
+            result = play_round()
+            score[result] += 1
+            print(f"\nScore - You: {score['player']}  "
+                  f"Dealer: {score['dealer']}  Pushes: {score['push']}")
+            if not ask_yes_no("\nPlay again? (y/n): "):
+                break
+    except (KeyboardInterrupt, EOFError):
+        print()
+    print("\nThanks for playing!")
 
 if __name__ == "__main__":
     main()
@@ -92,7 +115,7 @@ def determine_winner(player, dealer):
         return "dealer"
     if d > 21:
         return "player"
-    # A natural blackjack beats a regular 21
+    #natural blackjack beats a regular 21
     if is_blackjack(player) and not is_blackjack(dealer):
         return "player"
     if is_blackjack(dealer) and not is_blackjack(player):
@@ -120,7 +143,7 @@ def play_round():
     if is_blackjack(player) or is_blackjack(dealer):
         print("\nBlackjack!")
         show_table(player, dealer, hide_dealer=False)
-    elif not player_turn(player, dealer):     # dealer only plays if the player didn't bust
+    elif not player_turn(player, dealer):#dealer only plays if the player didn't bust
         print(f"\nYou stand on {hand_value(player)}.")
         dealer_turn(player, dealer)
 
