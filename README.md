@@ -1,6 +1,6 @@
-# Bash Blackjack
+# Blackjack
 # Overview
-Blackjack is a Python-based card game written in Bash. The player competes against a computer dealer and attempts to get as close to 21 as possible without going over.
+Blackjack is a card game written in Python but run in Bash. The player competes against a computer dealer and attempts to get as close to 21 as possible without going over.
 
 This project is being developed to practice Python concepts such as variables, arrays, functions, loops, conditionals, and user input handling.
 
