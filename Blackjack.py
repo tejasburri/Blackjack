@@ -72,12 +72,23 @@ def player_turn(player, dealer):
             print("Please enter H or S.")
     return False
 
+def dealer_turn(player, dealer):
+    #dealer reveals the hidden card and hits until 17 or more
+    print("\nDealer reveals the hidden card...")
+    show_table(player, dealer, hide_dealer=False)
+    while hand_value(dealer) < 17:
+        dealer.append(draw_card())
+        print("\nDealer hits.")
+        show_table(player, dealer, hide_dealer=False)
+    if hand_value(dealer) > 21:
+        print("\nDealer busts!")
+        return True
+    return False
 
 def play_round():
     player = [draw_card(), draw_card()]
     dealer = [draw_card(), draw_card()]
     show_table(player, dealer)
-    #blackjack ends the round
     if is_blackjack(player) or is_blackjack(dealer):
         print("\nBlackjack!")
         show_table(player, dealer, hide_dealer=False)
@@ -86,3 +97,4 @@ def play_round():
         print("Dealer wins this round.")
         return
     print(f"\nYou stand on {hand_value(player)}.")
+    dealer_turn(player, dealer)
